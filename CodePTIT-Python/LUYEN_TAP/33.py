@@ -11,4 +11,4 @@ while t>0:
     for i in range(len(a)):
         s+=(abs(a[i]-b[i])**p)
     sum=s**(1/p)
-    print("{:.5f}".format(sum))
+    print(f"{sum:.5f}")
