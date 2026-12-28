@@ -4,32 +4,18 @@ import java.util.Scanner;
 import java.util.TreeSet;
 
 class WordSet{
-    private String s;
-    public WordSet(String s){
-        this.s=s;
-    }
-    public String getS(){
-        return s;
+    private TreeSet<String> set=new TreeSet<>();
+    public WordSet(String file) throws IOException{
+        Scanner sc=new Scanner(new File(file));
+        while(sc.hasNext()){
+            String s=sc.next().toLowerCase();
+            set.add(s);
+        }
     }
     public String difference(WordSet s1){
-        TreeSet<String> set=new TreeSet<>();
-        String[] a=this.s.split("\\s+");
-        String[] b=s1.getS().split("\\s+");
-        for(String x:a){
-            boolean f=false;
-            for(String y:b){
-                if(x.equals(y)){
-                    f=true;
-                    break;
-                }
-            }
-            if(!f) set.add(x);
-        }
-        String day="";
-        for(String x:set){
-            day+=x+" ";
-        }
-        return day;
+        TreeSet<String> res=new TreeSet<>(set);
+        res.removeAll(s1.set);
+        return String.join(" ",res);
     }
 }
 public class J07024{
